@@ -4,19 +4,19 @@ import { useState } from "react";
 
 const PERSONAS = [
   {
-    id: "sports",
-    tab: "🏒 Sports Night",
-    badge: "LIVE TV & GUIDE",
-    headline: "Flip to the game before the puck drops.",
+    id: "livetv",
+    tab: "📺 Live TV & Guide",
+    badge: "CLEAN CHANNEL GUIDE",
+    headline: "Flip through live channels without fighting five menus.",
     blurb:
-      "Most IPTV apps bury the guide behind five ugly menus. GWS Streamer opens clean and gives you a full-screen, collapsible TV guide built for a real remote — press Left for categories, star your go-to sports channels, and jump straight in.",
+      "Most IPTV apps bury everything behind clunky 2012 screens. GWS Streamer gives you a clean, full-screen collapsible TV guide built for a real remote — press Left for categories, star your favorite channels, and jump right in.",
     bullets: [
-      "Full-screen 2-hour TV guide (scroll up to 24h back or ahead)",
-      "Optional Picture-in-Picture channel preview while browsing",
-      "Favorites, Recents, instant search & catch-up where supported",
+      "Full-screen collapsible TV guide (scroll back or ahead with the remote)",
+      "Optional Picture-in-Picture channel preview while you browse",
+      "Favorites, Recents, quick search & catch-up where supported",
       "Faster channel pre-tuning automatically enabled on 2+ connection plans",
     ],
-    screenTitle: "LIVE GUIDE · SPORTS",
+    screenTitle: "LIVE TV · CHANNEL GUIDE",
     screenMode: "epg",
   },
   {
@@ -41,7 +41,7 @@ const PERSONAS = [
     badge: "ZERO TECH HEADACHE",
     headline: "If your parents can use a cable remote, they can use this.",
     blurb:
-      "We built GWS Streamer from scratch in Kotlin for TV screens — not a bloated phone app stretched onto a 65-inch TV. Tiny 4.7 MB download, big readable focus rings, built-in audio decoding for stubborn TVs, and a Sleep Timer for late-night watching.",
+      "We built GWS Streamer from scratch for TV screens — not a bloated phone app stretched onto a 65-inch TV. Tiny 4.7 MB download, big readable focus rings, built-in audio decoding for stubborn TVs, and a Sleep Timer for late-night watching.",
     bullets: [
       "Built D-pad first — big clear focus highlights, zero mouse mode needed",
       "Built-in FFmpeg audio fallback handles tricky TV surround formats",
@@ -76,7 +76,7 @@ function TvMockup({ persona }) {
         <div className="tv-topbar">
           <span className="tv-brand-dot">🦈 GWS STREAMER</span>
           <span className="tv-pill">{persona.screenTitle}</span>
-          <span className="tv-ver">v2.13.4</span>
+          <span className="tv-ver">MEMBERS ONLY</span>
         </div>
 
         <div className="tv-screen">
@@ -96,23 +96,23 @@ function TvMockup({ persona }) {
                   <span>+2h</span>
                 </div>
                 <div className="mock-row focused">
-                  <div className="mock-ch">TSN 1 HD</div>
+                  <div className="mock-ch">CH 104</div>
                   <div className="mock-prog">
-                    <strong>NHL Live: Leafs vs. Oilers</strong>
+                    <strong>Primetime Live</strong>
                     <div className="mock-bar"><i style={{ width: "62%" }} /></div>
                   </div>
                 </div>
                 <div className="mock-row">
-                  <div className="mock-ch">SN ONT</div>
+                  <div className="mock-ch">CH 208</div>
                   <div className="mock-prog">
-                    <strong>Hockey Central Tonight</strong>
+                    <strong>Evening News &amp; Weather</strong>
                     <div className="mock-bar"><i style={{ width: "38%" }} /></div>
                   </div>
                 </div>
                 <div className="mock-row">
-                  <div className="mock-ch">ESPN HD</div>
+                  <div className="mock-ch">CH 312</div>
                   <div className="mock-prog">
-                    <strong>NBA Prime Time</strong>
+                    <strong>Late Movie Showcase</strong>
                     <div className="mock-bar"><i style={{ width: "78%" }} /></div>
                   </div>
                 </div>
@@ -194,7 +194,7 @@ function TvMockup({ persona }) {
 }
 
 export default function StreamerShowcase({ onJumpTrial, onJumpInstall }) {
-  const [activeId, setActiveId] = useState("sports");
+  const [activeId, setActiveId] = useState("livetv");
   const persona = PERSONAS.find((p) => p.id === activeId) || PERSONAS[0];
 
   return (
@@ -205,7 +205,7 @@ export default function StreamerShowcase({ onJumpTrial, onJumpInstall }) {
           <h2>One custom app. Made for everyone in the house.</h2>
           <p>
             Instead of dumping you into some cluttered third-party app full of broken buttons, we built{" "}
-            <strong style={{ color: "var(--foam)" }}>GWS Streamer</strong> specifically for our customers —
+            <strong style={{ color: "var(--foam)" }}>GWS Streamer</strong> exclusively for our members —
             fast on a normal remote, clean enough for anyone in the family, and tailored to how you actually
             watch.
           </p>
@@ -261,8 +261,8 @@ export default function StreamerShowcase({ onJumpTrial, onJumpInstall }) {
         {/* Honest Quick Facts Strip */}
         <div className="facts-strip">
           <div className="fact-pill">
-            <strong>4.7 MB</strong>
-            <span>Tiny footprint — won&apos;t bog down your Firestick</span>
+            <strong>Members-Only App</strong>
+            <span>Built exclusively for Great White Streams households</span>
           </div>
           <div className="fact-pill">
             <strong>QR Sign-In</strong>

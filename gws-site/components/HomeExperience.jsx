@@ -103,8 +103,8 @@ export default function HomeExperience({ telegramUrl = "#" }) {
                 </div>
                 <h2>I&apos;m an Existing Customer</h2>
                 <p>
-                  Jump straight to the <strong>Firestick &amp; Google TV</strong> install guide,
-                  Downloader code <strong>2354198</strong>, and support.
+                  Jump straight to the <strong>Firestick &amp; Google TV</strong> install steps,
+                  QR phone sign-in tips, and member support.
                 </p>
                 <span className="door-cta">
                   Open Install Guide &amp; Support <span>→</span>
@@ -230,8 +230,7 @@ export default function HomeExperience({ telegramUrl = "#" }) {
                   <h3 style={{ marginTop: 10 }}>Firestick &amp; Fire TV (Fire OS)</h3>
                   <p>
                     Standard Android-based Fire TV Sticks &amp; Cubes install{" "}
-                    <strong>GWS Streamer</strong> in under 5 minutes with Downloader code{" "}
-                    <code>2354198</code>.
+                    <strong>GWS Streamer</strong> in under 5 minutes using the private Downloader code we send when you join.
                   </p>
                 </div>
 

@@ -2,10 +2,6 @@
 
 import { useState } from "react";
 
-const DOWNLOADER_CODE = "2354198";
-const APK_URL =
-  "https://github.com/boberthegr8/greatwhitestreams4/releases/download/gws-streamer-v2.13.4/GWS-Streamer-2.13.4.apk";
-
 function StepCard({ number, badge, title, children, accent = "var(--cyan)" }) {
   return (
     <div className="gws-step" style={{ "--step-accent": accent }}>
@@ -23,21 +19,12 @@ function StepCard({ number, badge, title, children, accent = "var(--cyan)" }) {
 
 export default function InstallGuide({ defaultDevice = "firestick", compactHero = false }) {
   const [device, setDevice] = useState(defaultDevice);
-  const [copied, setCopied] = useState(false);
-
-  async function copyCode() {
-    try {
-      await navigator.clipboard.writeText(DOWNLOADER_CODE);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {}
-  }
 
   return (
     <div className="install-wrap">
       {!compactHero && (
         <div className="section-head" style={{ marginBottom: 28 }}>
-          <span className="eyebrow">● GWS STREAMER v2.13.4 INSTALL GUIDE</span>
+          <span className="eyebrow">● GWS STREAMER INSTALL GUIDE</span>
           <h2>Up and watching in 5 minutes.</h2>
           <p>
             Pick your device below and follow the numbers in order. Once{" "}
@@ -47,20 +34,17 @@ export default function InstallGuide({ defaultDevice = "firestick", compactHero 
         </div>
       )}
 
-      {/* Downloader Code Hero Card */}
+      {/* Members-Only Download Code Reminder Card */}
       <div className="code-banner">
         <div className="code-banner-left">
-          <span className="code-label">DOWNLOADER APP SHORT CODE</span>
-          <div className="code-row">
-            <span className="code-digits" aria-label="Downloader code 2354198">
-              {DOWNLOADER_CODE}
-            </span>
-            <button type="button" className="btn btn-primary code-copy-btn" onClick={copyCode}>
-              {copied ? "✓ Copied!" : "Copy Code"}
-            </button>
-          </div>
-          <p className="code-meta">
-            Installs <strong>GWS Streamer v2.13.4</strong> (~4.7 MB) · Works on Firestick &amp; Google TV
+          <span className="code-label">MEMBERS-ONLY APP ACCESS</span>
+          <h3 style={{ fontSize: "clamp(22px, 3vw, 28px)", color: "var(--foam)", margin: "0 0 10px" }}>
+            Grab your 7-digit code from your GWS message.
+          </h3>
+          <p className="code-meta" style={{ marginTop: 0 }}>
+            We keep <strong>GWS Streamer</strong> private for Great White Streams members instead of
+            posting download links publicly. Use the Downloader code we sent you when you get to{" "}
+            <strong>Step 3</strong> — lost it? Message us in Support below and we&apos;ll resend it.
           </p>
         </div>
         <div className="code-banner-notes">
@@ -70,8 +54,9 @@ export default function InstallGuide({ defaultDevice = "firestick", compactHero 
             latest <strong>GWS Streamer</strong> app.
           </div>
           <div className="mini-tip">
-            <strong>Not your login:</strong> <code>{DOWNLOADER_CODE}</code> only downloads the app.
-            Sign in with your GWS credentials (or scan the TV QR code with your phone) after it opens.
+            <strong>Code vs. login:</strong> Your Downloader code only grabs the app. Once{" "}
+            <strong>GWS Streamer</strong> opens, sign in with your GWS credentials (or scan the TV QR
+            code with your phone).
           </div>
         </div>
       </div>
@@ -146,11 +131,11 @@ export default function InstallGuide({ defaultDevice = "firestick", compactHero 
             </p>
           </StepCard>
 
-          <StepCard number="3" badge="DOWNLOAD" title={`Type code ${DOWNLOADER_CODE} into Downloader`}>
+          <StepCard number="3" badge="DOWNLOAD" title="Enter your member Downloader code">
             <p>
               Open <strong>Downloader</strong>, make sure <strong>Home</strong> is highlighted on the left,
-              click the URL box, type <strong>{DOWNLOADER_CODE}</strong> (no spaces), and hit{" "}
-              <strong>Go</strong>.
+              click the URL box, type the <strong>7-digit Downloader code</strong> we sent you (no spaces),
+              and hit <strong>Go</strong>.
             </p>
             <p>
               Wait through the 5-second redirect screen — the GWS Streamer file (~4.7 MB) downloads automatically.
@@ -212,10 +197,11 @@ export default function InstallGuide({ defaultDevice = "firestick", compactHero 
             </div>
           </StepCard>
 
-          <StepCard number="3" badge="DOWNLOAD" title={`Open Downloader & enter ${DOWNLOADER_CODE}`}>
+          <StepCard number="3" badge="DOWNLOAD" title="Enter your member Downloader code">
             <p>
               Launch <strong>Downloader</strong>, click the URL/Search box on the <strong>Home</strong> tab,
-              type <strong>{DOWNLOADER_CODE}</strong>, and click <strong>Go</strong>.
+              type the <strong>7-digit Downloader code</strong> we sent you (no spaces), and click{" "}
+              <strong>Go</strong>.
             </p>
             <p>Wait 5 seconds and the APK will download automatically.</p>
           </StepCard>
@@ -282,10 +268,7 @@ export default function InstallGuide({ defaultDevice = "firestick", compactHero 
           <h4>Keep Old Apps Until Tested</h4>
           <p>
             Leave any older streaming app installed until you&apos;ve signed into GWS Streamer and played
-            a live channel. Need the raw APK for an Android phone/tablet?{" "}
-            <a href={APK_URL} target="_blank" rel="noreferrer">
-              Direct APK download →
-            </a>
+            a live channel. Lost your download code or setting up an Android tablet? Message us below.
           </p>
         </div>
       </div>

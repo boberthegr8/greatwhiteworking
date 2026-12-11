@@ -6,7 +6,7 @@ import InstallGuide from "@/components/InstallGuide";
 export const metadata = {
   title: "Install GWS Streamer — Firestick & Google TV | Great White Streams",
   description:
-    "Step-by-step Firestick and Google TV install guide for GWS Streamer v2.13.4 using Downloader code 2354198.",
+    "Step-by-step Firestick and Google TV install guide for Great White Streams members.",
 };
 
 export default function InstallPage({ searchParams }) {
@@ -20,9 +20,9 @@ export default function InstallPage({ searchParams }) {
         <div className="container">
           <InstallGuide defaultDevice={defaultDevice} />
           <div className="band" style={{ marginTop: 42, padding: "34px 28px" }}>
-            <h2 style={{ fontSize: "clamp(22px, 3vw, 30px)" }}>Need your login or a hand setting up?</h2>
+            <h2 style={{ fontSize: "clamp(22px, 3vw, 30px)" }}>Need your download code or login?</h2>
             <p style={{ marginBottom: 20 }}>
-              New to Great White Streams or need help with your account? Jump back to the main page.
+              New to Great White Streams or need us to resend your member code? Jump back to the main page.
             </p>
             <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
               <Link href="/#trial" className="btn btn-primary">Request a Free Trial →</Link>
