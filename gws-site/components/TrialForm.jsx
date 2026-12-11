@@ -30,7 +30,7 @@ export default function TrialForm() {
     return (
       <div className="form-card">
         <div className="form-msg ok">
-          Request received. We&apos;ll set up your trial and reach out by email shortly.
+          Got it! We&apos;ll set up your trial and email your login + quick QR sign-in steps shortly.
         </div>
         <button
           className="btn btn-ghost"
@@ -54,35 +54,35 @@ export default function TrialForm() {
         <input id="t-email" name="email" type="email" required placeholder="you@email.com" />
       </div>
       <div className="field">
-        <label htmlFor="t-service">Preferred app</label>
-        <select id="t-service" name="service" defaultValue="Hush-XC">
-          <option>Hush-XC</option>
-          <option>GWS Online</option>
-          <option>Not sure yet</option>
+        <label htmlFor="t-service">What are you looking for?</label>
+        <select id="t-service" name="service" defaultValue="GWS Streamer">
+          <option value="GWS Streamer">GWS Streamer App (Recommended)</option>
+          <option value="Hardware Bundle">Pre-loaded Firestick / onn. 4K Bundle</option>
+          <option value="Not sure yet">Not sure yet — help me pick</option>
         </select>
       </div>
       <div className="field">
-        <label htmlFor="t-device">Your device</label>
+        <label htmlFor="t-device">What device is on your TV?</label>
         <input
           id="t-device"
           name="device"
-          placeholder="e.g. Firestick, Android TV, Google TV…"
+          placeholder="e.g. Firestick 4K, onn. 4K Google TV, Shield, Sony TV…"
         />
       </div>
       <div className="field">
-        <label htmlFor="t-message">Anything we should know? (optional)</label>
+        <label htmlFor="t-message">Anything else? (optional)</label>
         <textarea
           id="t-message"
           name="message"
-          placeholder="Questions, device details, preferred contact…"
+          placeholder="How many TVs, who referred you, or best way to reach you…"
         />
       </div>
       {status === "error" && <div className="form-msg err">{error}</div>}
       <button className="btn btn-primary btn-block" disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Request my free trial"}
+        {status === "loading" ? "Sending…" : "Send My Free Trial Request →"}
       </button>
       <p className="form-note">
-        No payment needed for a trial. We&apos;ll email your login and setup steps.
+        No card needed to try it. We&apos;ll send your login and easy setup steps by email.
       </p>
     </form>
   );

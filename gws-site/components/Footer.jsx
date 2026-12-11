@@ -9,43 +9,49 @@ export default function Footer() {
     <footer>
       <div className="container">
         <div className="foot-inner">
-          <div style={{ maxWidth: 320 }}>
+          <div style={{ maxWidth: 340 }}>
             <Link href="/" className="brand">
-              <AppIcon size={42} />
+              <AppIcon size={40} />
               <span>
                 GWS
                 <small>Great White Streams</small>
               </span>
             </Link>
-            <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 16 }}>
-              Great White Streams setup guides, apps and customer support.
+            <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 14 }}>
+              Home of <strong>GWS Streamer</strong> — custom TV streaming setup, Firestick &amp;
+              Google TV guides, and real human support.
             </p>
           </div>
 
           <div className="foot-links">
             <div className="foot-col">
-              <h5>Setup</h5>
-              <Link href="/hush-update">Move to Hush-XC</Link>
-              <Link href="/gws-online">GWS Online</Link>
+              <h5>New Customers</h5>
+              <Link href="/#streamer">Meet GWS Streamer</Link>
+              <Link href="/#devices">Supported Devices</Link>
+              <Link href="/#trial">Free Trial</Link>
             </div>
             <div className="foot-col">
-              <h5>Get Started</h5>
-              <Link href="/#trial">Free Trial</Link>
+              <h5>Existing Customers</h5>
+              <Link href="/install">Firestick Install Guide</Link>
+              <Link href="/install?device=google-tv">Google TV Install Guide</Link>
               <Link href="/#contact">Support</Link>
-              <a href={tg} target="_blank" rel="noreferrer">
-                Telegram Chat
-              </a>
+              {tg && tg !== "#" && (
+                <a href={tg} target="_blank" rel="noreferrer">
+                  Telegram Chat
+                </a>
+              )}
             </div>
             <div className="foot-col">
               <h5>Members</h5>
               <Link href="/admin">Admin Panel</Link>
+              <Link href="/hush-update">Legacy Update Guide</Link>
             </div>
           </div>
         </div>
 
         <div className="foot-bottom">
-          <span>© {year} Great White Streams. All rights reserved.</span>
-          <span>Stream responsibly · Licensed content only</span>
+          <span>© {year} Great White Streams.</span>
+          <span>VOD &amp; Free TV offered as-is · No uptime guarantees</span>
         </div>
       </div>
     </footer>
